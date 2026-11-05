@@ -503,9 +503,9 @@ class Multiplicative(SolverBase):
                     cluster=np.zeros(num_variables, dtype=np.int8),
                 )
             best_energy = np.inf
-            prev_energy = np.inf
+            # prev_energy = np.inf
             best_sample = v[:num_variables].copy()
-            prev_sample = best_sample
+            # prev_sample = best_sample
             if nb_flipping == 1:
                 logging = log
             else:
