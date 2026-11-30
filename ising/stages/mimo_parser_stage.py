@@ -213,14 +213,11 @@ class MIMOParserStage(Stage):
         y = H @ x
 
         # Compute the amplitude of the noise on the received symbols
-        power_y = np.abs(y) ** 2
+        power_y = np.mean(np.abs(y) ** 2)
         snr_real = 10 ** (SNR / 10)
-        # var_noise = np.sqrt(power_y / SNR)
+        var_noise = power_y / snr_real
         n = np.random.randn(ant_num) + 1j * np.random.randn(ant_num)  # noise
-        power_n = np.abs(n) ** 2
-        n *= np.sqrt((power_y / snr_real) / power_n)  # take noise power into account
-
-        assert np.all(np.isclose(np.abs(y**2 / n**2), snr_real))
+        n *= np.sqrt(var_noise / 2)  # take noise power into account
 
         y += n
 
