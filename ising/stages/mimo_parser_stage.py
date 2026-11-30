@@ -65,6 +65,7 @@ class MIMOParserStage(Stage):
         for run in range(case_num):
             self.config.logfile_discrimination = base_logfile_discriminitation + f"case{run}"
             xi = x[:, run]
+            mimo_seed += 1 
             ising_model, x_tilde, yi = self.MIMO_to_Ising(
                 H, xi, snr, user_num, ant_num, M, mimo_seed, is_hamming_encoding=self.is_hamming_encoding
             )
