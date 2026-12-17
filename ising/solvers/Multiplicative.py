@@ -61,7 +61,7 @@ def _inner_loop_FE_numba(
         flipped = False
         for k in range(n):
             v = state[k] + dt * dv[k]
-            v = min(max(v, np.float32(-1.0)), np.float32(1.0))
+            v = min(max(v, np.float64(-1.0)), np.float64(1.0))
             if np.sign(v) != np.sign(state[k]):
                 flipped = True
             new_state[k] = v
@@ -70,13 +70,13 @@ def _inner_loop_FE_numba(
 
         # convergence check every 10 iterations
         if i > 0 and i % 10 == 0:
-            largest = np.float32(0.0)
-            sq = np.float32(0.0)
+            largest = np.float64(0.0)
+            sq = np.float64(0.0)
             for k in range(n):
                 largest = max(largest, abs(new_state[k] - prev_sign[k]))
                 sq += prev_sign[k] * prev_sign[k]
             norm_prev = np.sqrt(sq)
-            max_change = largest / (norm_prev if norm_prev != 0 else np.float32(1.0))
+            max_change = largest / (norm_prev if norm_prev != 0 else np.float64(1.0))
 
         # Update log and move to next step
         for k in range(n):
@@ -134,14 +134,14 @@ class Multiplicative(SolverBase):
         @param voltage_delay_idx: the matrix containing the delay indices for each voltage.
         """
         self.num_variables = num_variables
-        self.dt = np.float32(dt)
+        self.dt = np.float64(dt)
         self.num_iterations = num_iterations
-        self.capacitance = np.float32(capacitance)
+        self.capacitance = np.float64(capacitance)
         self.current = current
         self.stop_criterion = stop_criterion
-        self.coupling = coupling.astype(np.float32)
-        # self.coupling_pos = coupling_pos.astype(np.float32)
-        # self.coupling_neg = coupling_neg.astype(np.float32)
+        self.coupling = coupling.astype(np.float64)
+        # self.coupling_pos = coupling_pos.astype(np.float64)
+        # self.coupling_neg = coupling_neg.astype(np.float64)
         self.voltage_delay_idx = voltage_delay_idx
         mean_sum_coupling = np.mean(np.sum(coupling, axis=1))
         self.tau_system = capacitance / ((current * mean_sum_coupling) if (current*mean_sum_coupling != 0) else 1e-8)
@@ -159,7 +159,7 @@ class Multiplicative(SolverBase):
         @return: voltage matrix with all delays taken into account.
         """
         Voltages = np.zeros(
-            (self.num_variables + int(self.bias), self.num_variables + int(self.bias)), dtype=np.float32
+            (self.num_variables + int(self.bias), self.num_variables + int(self.bias)), dtype=np.float64
         )
 
         Voltages[: self.num_variables, : self.num_variables] = previous_states[
@@ -203,12 +203,12 @@ class Multiplicative(SolverBase):
             logging.log(
                 time=0.0,
                 state=np.sign(state[: model.num_variables]),
-                energy=model.evaluate(np.sign(state[: model.num_variables]).astype(np.float32)),
+                energy=model.evaluate(np.sign(state[: model.num_variables]).astype(np.float64)),
                 voltages=state[: model.num_variables],
             )
 
         # Set up new voltages
-        new_state = state.copy().astype(np.float32)
+        new_state = state.copy().astype(np.float64)
 
         # States needed for delay calculation. The newest state is always appended to the end of the list.
         previous_states = np.array([np.sign(state) for _ in range(total_delay + 1)])
@@ -251,15 +251,15 @@ class Multiplicative(SolverBase):
                 logging.log(
                     time=i * self.dt,
                     state=np.sign(new_state[: model.num_variables]),
-                    energy_convergence=model.evaluate(np.sign(new_state[: model.num_variables]).astype(np.float32)),
+                    energy_convergence=model.evaluate(np.sign(new_state[: model.num_variables]).astype(np.float64)),
                     voltages=new_state[: model.num_variables],
                 )
             if i * self.dt - time_zero >= self.tau_system:
                 time_zero = i * self.dt
                 nb_operations += 2 * model.num_variables**2 + 3 * model.num_variables
         return (
-            np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float32),
-            model.evaluate(np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float32)),
+            np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float64),
+            model.evaluate(np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float64)),
             i * self.dt,
             nb_operations,
         )
@@ -275,7 +275,7 @@ class Multiplicative(SolverBase):
             state,
             dv,
             self.dt,
-            np.float32(self.current / self.capacitance),
+            np.float64(self.current / self.capacitance),
             np.asarray(self.freeze_nodes, dtype=np.int64),
             bool(self.bias),
             self.num_iterations,
@@ -283,7 +283,7 @@ class Multiplicative(SolverBase):
             self.tau_system,
             2 * model.num_variables**2 + 3 * model.num_variables,
         )
-        sample = np.where(final_state[:model.num_variables] >= 0, 1, -1).astype(np.float32)
+        sample = np.where(final_state[:model.num_variables] >= 0, 1, -1).astype(np.float64)
         return sample, model.evaluate(sample), i * self.dt, nb_operations
 
 
@@ -440,28 +440,28 @@ class Multiplicative(SolverBase):
 
         # Set up the bias node and add noise to the initial voltages
         if self.bias:
-            v = np.empty(num_variables + 1, dtype=np.float32)
+            v = np.empty(num_variables + 1, dtype=np.float64)
             v[:-1] = initial_state
             v[-1] = 1.0
         else:
-            v = initial_state.astype(np.float32, copy=True)
+            v = initial_state.astype(np.float64, copy=True)
         # Schema for logging
         if nb_flipping == 1:
             schema = {
-                "time": np.float32,
-                "energy_best": np.float32,
-                "energy_convergence": np.float32,
-                "energy": np.float32,
+                "time": np.float64,
+                "energy_best": np.float64,
+                "energy_convergence": np.float64,
+                "energy": np.float64,
                 "state": (np.int8, (num_variables,)),
                 "state_in": (np.int8, (num_variables,)),
                 "state_out": (np.int8, (num_variables,)),
                 "cluster": (np.int8, (num_variables,)),
-                "voltages": (np.float32, (num_variables,)),
+                "voltages": (np.float64, (num_variables,)),
             }
         else:
             schema = {
-                "energy_best": np.float32,
-                "energy": np.float32,
+                "energy_best": np.float64,
+                "energy": np.float64,
                 "state_out": (np.int8, (num_variables,)),
                 "state_in": (np.int8, (num_variables,)),
                 "cluster": (np.int8, (num_variables,)),
@@ -546,9 +546,9 @@ class Multiplicative(SolverBase):
                         **additional_information,
                     )
                 v = best_sample.copy()
-                v[cluster] *= np.float32(-1.0)
+                v[cluster] *= np.float64(-1.0)
                 if self.bias:
-                    v = np.append(v, np.float32(1.0))
+                    v = np.append(v, np.float64(1.0))
                 # Log everything
                 if log.filename is not None:
                     log.log(

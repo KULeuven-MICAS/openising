@@ -35,9 +35,9 @@ class IsingModel:
             raise ValueError("J must be symmetric")
         if not len(h) == J.shape[0]:
             raise ValueError(f"h ({h.shape}) and J ({J.shape}) are not compatible")
-        self.J = J.astype(np.float32)
-        self.h = h.astype(np.float32)
-        self.c = np.float32(c)
+        self.J = J.astype(np.float64)
+        self.h = h.astype(np.float64)
+        self.c = np.float64(c)
         self.benchmark_name = name
         self.transformation_history = []
         self.freeze_spins = freeze_spins

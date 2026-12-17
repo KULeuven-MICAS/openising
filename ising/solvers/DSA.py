@@ -53,7 +53,7 @@ class DSASolver(SolverBase):
 
         # Set up schema and metadata for logging
         schema = {
-            "energy": np.float32,  # Scalar float
+            "energy": np.float64,  # Scalar float
             "state": (np.int8, (model.num_variables,)),  # Vector of int8 (to hold -1 and 1)
             "change_state": np.bool_,  # Scalar boolean
             "cycle_started": np.bool_,  # Scalar boolean
@@ -77,7 +77,7 @@ class DSASolver(SolverBase):
             # Setup initial state and energy
             T = initial_temp
             state = np.sign(initial_state)
-            energy = model.evaluate(state.astype(np.float32))
+            energy = model.evaluate(state.astype(np.float64))
             for _ in range(num_iterations):
                 cycle_started = True
 
@@ -89,7 +89,7 @@ class DSASolver(SolverBase):
                     state[node] = -state[node]
 
                     # Evaluate the new energy
-                    energy_new = model.evaluate(state.astype(np.float32))
+                    energy_new = model.evaluate(state.astype(np.float64))
 
                     # Determine whether to accept the new state
                     delta = energy_new - energy

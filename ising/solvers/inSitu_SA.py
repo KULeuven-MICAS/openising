@@ -67,7 +67,7 @@ class InSituSASolver(SolverBase):
 
         # Set up schema and metadata for logging
         schema = {
-            "energy": np.float32,  # Scalar float
+            "energy": np.float64,  # Scalar float
             "state": (np.int8, (model.num_variables,)),  # Vector of int8 (to hold -1 and 1)
             "time": np.float32,
         }
@@ -91,7 +91,7 @@ class InSituSASolver(SolverBase):
 
             # Setup initial state and energy
             Temp = initial_temp_inSituSA
-            state = np.sign(initial_state, dtype=np.float32)
+            state = np.sign(initial_state, dtype=np.float64)
             energy = model.evaluate(state)
             if logger.filename is not None:
                 logger.log(time=0.0, energy=energy, state=state)
@@ -102,8 +102,8 @@ class InSituSASolver(SolverBase):
                         np.arange(model.num_variables),
                         np.random.choice(model.num_variables, size=(nb_flips,), replace=False),
                     ),
-                    np.float32(1),
-                    np.float32(0),
+                    np.float64(1),
+                    np.float64(0),
                 )
                 # Obtain new state by flipping that node
                 sigma_new = state * (1 - 2 * sigma_f)
