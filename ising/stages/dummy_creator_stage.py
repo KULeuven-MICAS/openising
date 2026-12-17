@@ -156,7 +156,8 @@ class DummyCreatorStage(Stage):
             p = [connectivity/(len(values)-1) for _ in values]
             p[ind] = 1.0 - connectivity
         J = np.random.choice(values, (N, N), p=p)
-
+        J = np.triu(J, k=1)
+        J = J+J.T
         # Map the J matrix to a graph
         graph = nx.Graph(name=name)
         graph.add_nodes_from(range(1, N + 1))  # Nodes are 1-indexed in the graph

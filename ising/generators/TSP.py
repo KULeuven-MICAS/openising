@@ -23,7 +23,7 @@ def TSP(graph: nx.DiGraph, weight_constant: float = 1.0) -> IsingModel:
         weight_constant = 1.0
         # raise ValueError("weight_constant should be larger than 1.0")
     N = len(graph.nodes)
-    W = nx.linalg.adjacency_matrix(graph).toarray()
+    W = nx.linalg.adjacency_matrix(graph).toarray().astype(np.float64)
     maxW = np.max(W)
     constraint_weight = weight_constant * maxW
 
@@ -34,8 +34,8 @@ def TSP(graph: nx.DiGraph, weight_constant: float = 1.0) -> IsingModel:
                 W[i,j] = weight_constant*maxW
 
     # Make a QUBO representation of the TSP problem
-    J = np.zeros((N**2, N**2))
-    h = np.zeros(N**2)
+    J = np.zeros((N**2, N**2), dtype=np.float64)
+    h = np.zeros(N**2, dtype=np.float64)
     constant = 0
 
     # Construct J
@@ -66,9 +66,7 @@ def TSP(graph: nx.DiGraph, weight_constant: float = 1.0) -> IsingModel:
     # construct h
     # tour
     for u in range(N):
-        weight_sum = 0
-        for v in range(N):
-            weight_sum += W[u, v]
+        weight_sum = (W[u, :].sum() + W[:, u].sum()) / 2
         for j in range(N):
             pos = get_index(j, u, N)
             h[pos] -= weight_sum/2
@@ -225,7 +223,7 @@ def get_TSP_value(graph: nx.DiGraph, sample: np.ndarray):
     """
     N = len(graph.nodes)
     energy = 0.0
-    solution_matrix = sample.reshape((N, N))
+    solution_matrix = (sample.reshape((N, N)) == 1).astype(int)
     solution_matrix[solution_matrix==-1] = 0
     if np.linalg.norm(solution_matrix.T@solution_matrix - np.eye(N)) != 0:
         return np.inf
