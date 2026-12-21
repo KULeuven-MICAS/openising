@@ -1,22 +1,55 @@
 [project]
-name = "ising"
+name = "openising"
+version= "0.1.0"
 description = "Exploration into ising machines"
-dynamic = ["version"]
-requires-python = ">=3.12.7"
+readme = "README.md"
+requires-python = ">=3.12.7,<3.13"
+dependencies = [
+    "gurobipy<=12.0.0",
+    "h5py<=3.12.1",
+    "jax==0.6.1",
+    "matplotlib<=3.9.2",
+    "networkx",
+    "numba==0.61.2",
+    "numpy>=1.26.4",
+    "ortools==9.15.6755",
+    "pandas<=2.3.0",
+    "PyYAML==6.0.2",
+    "scipy>=1.11.4",
+    "shapely<=2.1.2",
+    "seaborn<=0.13.2",
+    "tsplib95==0.7.1",
+    "tqdm<=4.67.1",
+]
 
-[tool.pytest.ini_options]
-testpaths = "tests"
-cache_dir = ".cache/pytest"
+[dependency-groups]
+dev = [
+    "iniconfig<=2.0.0",
+    "pluggy<=1.5.0",
+    "pytest<=8.3.3",
+    "pytest-randomly<=3.16.0",
+    "ruff",
+    "snakeviz==2.2.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ising"]
+
+[tool.uv]
+python-preference = "only-managed"
 
 [tool.ruff]
-src = ["ising", "tests"]
+src = ["ising"]
 extend-exclude = ["ising/under_dev/"]
 line-length = 120
 indent-width = 4
 cache-dir = ".cache/ruff"
 
 [tool.ruff.lint]
-#select = ["E4", "E7", "E9", "F"]
 select = ["F", "E", "W", "UP", "PT", "TID252", "A", "PTH", "PLC", "PLE"]
 ignore = ["PT", "E731"]
 
