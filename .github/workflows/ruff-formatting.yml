@@ -17,24 +17,14 @@ jobs:
     
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up project environment
-        run: |
-          # Set up environment variables like your .setup file
-          echo "TOP=$GITHUB_WORKSPACE" >> $GITHUB_ENV
-          echo "PYTHONPATH=$GITHUB_WORKSPACE" >> $GITHUB_ENV
-          echo "PYTHON=python" >> $GITHUB_ENV
-          echo "PYDEVD_WARN_EVALUATION_TIMEOUT=10" >> $GITHUB_ENV
-
-      - name: Install requirements
-        run: |
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-            pip install ruff
-          fi 
+      - uses: astral-sh/setup-uv@5
+        with:
+          enable-cache: true
+      - name: Install project environment
+        run: uv sync --locked
 
       - name: Run Ruff Check
-        run: ruff check . 
+        run: uv run ruff check . 
 
 
       # Show which branch triggered this run
