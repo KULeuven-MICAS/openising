@@ -20,6 +20,7 @@ dependencies = [
     "seaborn<=0.13.2",
     "tsplib95==0.7.1",
     "tqdm<=4.67.1",
+    "marimo==0.26.1",
 ]
 
 [dependency-groups]
