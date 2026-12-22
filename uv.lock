@@ -90,13 +90,13 @@ wheels = [
 
 [[package]]
 name = "gurobipy"
-version = "12.0.0"
+version = "14.0.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/c2/8918e9d411fb83c2f93e4fb8bae71f31a82c8d44b5df9b33f50f7ac9fd39/gurobipy-12.0.0-cp312-cp312-macosx_10_9_universal2.whl", hash = "sha256:b5c35cb981a61527016855324e054cae473496785db57f0682bd56d584a96eee", size = 12119658, upload-time = "2024-11-12T02:06:34.692Z" },
-    { url = "https://files.pythonhosted.org/packages/93/af/2b00508ddfdda81f844e43f759e0c5d03155002dee6799afd909a9292cd0/gurobipy-12.0.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f8287de7535c3b9c97f4aa8716969d70302a972bd09e9d3b6fbd7266ca0eab72", size = 62524673, upload-time = "2024-11-12T02:06:39.376Z" },
-    { url = "https://files.pythonhosted.org/packages/75/6f/e82ab73013d5ff0ef399a26c30fe04fbce8e308f026892f6a133bb0e3fdd/gurobipy-12.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:90bba495efb25cff5a3826158aff7be29637d2e80accc3a89a98cb8630856106", size = 14211124, upload-time = "2024-11-12T02:06:43.779Z" },
-    { url = "https://files.pythonhosted.org/packages/4a/ee/d003bc6eb5bf8efabf8b647c19ab8e806e214e5d89bc88c963b4fa414f24/gurobipy-12.0.0-cp312-cp312-win_amd64.whl", hash = "sha256:724fc6484913c100eb12ef1c33ff2d54ee9150ee061eb636474ebad1112ec33f", size = 11085783, upload-time = "2024-11-12T02:06:47.281Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/38/d2b24eaa55c5104377da4f234c89bab0971fbeb0103bcb5df4cea01f77a1/gurobipy-14.0.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:129319220a5633741fcfc1e0f14e291fc8a4ca10445814a4296dddcd9fb220c6", size = 16670023, upload-time = "2026-11-10T13:05:05.958Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/d4/9b4b144c5239cffd042a48d973366e23bbec6904aa1065b7b89d2e75f3c2/gurobipy-14.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d8bd87c024eb5728c1e2e57fed067f9ad95977bf050f295e09ff680e6694c7d5", size = 14167628, upload-time = "2026-11-10T13:05:08.704Z" },
+    { url = "https://files.pythonhosted.org/packages/16/18/9560d2bff30fd80a05ad2cd52c1fa8839d29da97257b65949411c3bd5db0/gurobipy-14.0.0-cp312-cp312-manylinux_2_26_aarch64.whl", hash = "sha256:8d19bfc37151afae56b994b03950251d4f0f387ce3d97846622c9e2b28c7026b", size = 28078892, upload-time = "2026-11-10T13:05:12.317Z" },
+    { url = "https://files.pythonhosted.org/packages/80/04/25f7c38f735c01d011d93883176553b33f0c978b1abc546ea392e8a45e20/gurobipy-14.0.0-cp312-cp312-win_amd64.whl", hash = "sha256:0004295bd83bb60689bb28d71d2a3fe3e8a196fdfe3e3f9bb77fdc541db0f2e7", size = 10380614, upload-time = "2026-11-10T13:05:14.645Z" },
 ]
 
 [[package]]
@@ -321,7 +321,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gurobipy", specifier = "<=12.0.0" },
+    { name = "gurobipy", specifier = ">=12.0.0" },
     { name = "h5py", specifier = "<=3.12.1" },
     { name = "jax", specifier = "==0.6.1" },
     { name = "matplotlib", specifier = "<=3.9.2" },
