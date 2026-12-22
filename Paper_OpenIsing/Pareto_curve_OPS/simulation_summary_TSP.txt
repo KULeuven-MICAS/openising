@@ -4,276 +4,587 @@
 =====================
 results of running burma14 with config_pareto_curve_TSP_point0.yaml:
 logfile discriminator: None
+=====================
 reference energy 3323.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 4496.0000 58129.0000 11551.0000 2213795.0000 35308.0000 7144.0000 6701.0000
-energy min| 3323.0000 4220.0000 5149.0000 1380270.0000 26181.0000 3990.0000 3706.0000
-energy avg| 3466.4199 8150.1201 6865.1899 1680263.5000 33969.4492 5271.5698 5258.3301
-computation time| 2.3520e-02s 2.8955e-02s 7.5081e-03s 3.0557e-02s 5.9411e-02s 2.2000e-07s 0.0000e+00s
-TTT 0.9| 5.3089e-02s -infs -infs -infs -infs -infs nans
-operation count| 78602000 78601000 77701616 686500 39250000.0 774200000 193194730821
-operation count / it| 78602.0 78601.0 77701.616 1373.0 78500.0 77420.0 3863894.61642
-Relative error| 0.04 1.45 1.07 504.65 9.22 0.59 0.58
-Approximation value| 95.68% -45.26% -6.60% -50364.66% -822.25% 41.36% 41.76%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 6.5422e-02 -inf -inf -inf -inf -inf
+Relative error| 4.3539e-02 1.4573e+00 1.0660e+00 5.0465e+02 9.2225e+00 5.8369e-01
+Approximation value| 1.0435e+02 2.4573e+02 2.0660e+02 5.0565e+04 1.0223e+03 1.5837e+02
+energy max| 4.4960e+03 5.8129e+04 1.1551e+04 2.2138e+06 3.5308e+04 6.4350e+03
+energy min| 3.3230e+03 4.2200e+03 5.1490e+03 1.3803e+06 2.6181e+04 3.9900e+03
+energy avg| 3.4677e+03 8.1656e+03 6.8652e+03 1.6803e+06 3.3969e+04 5.2626e+03
 
+computation time| 3.0121e-02 2.9585e-02 9.8839e-03 4.8144e-02 9.4972e-02 2.2000e-07
+operation count| 7.8602e+07 7.8601e+07 7.7702e+07 6.8650e+05 3.9250e+07 7.7420e+08
+operation count / it| 7.8602e+04 7.8601e+04 7.7702e+04 1.3730e+03 7.8500e+04 7.7420e+04
 
 =====================
 results of running ulysses16 with config_pareto_curve_TSP_point0.yaml:
 logfile discriminator: None
+=====================
 reference energy 6859.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 8884.0000 24130.0000 32870.0000 7403230.0000 89248.0000 15788.0000 17107.0000
-energy min| 7079.0000 8838.0000 11013.0000 3675061.0000 72721.0000 8420.0000 9346.0000
-energy avg| 7409.2402 11500.9404 17410.1406 5530660.5000 86818.3672 11666.7002 12599.4502
-computation time| 2.5297e-02s 3.0642e-02s 9.0247e-03s 3.1796e-02s 8.0108e-02s 2.2000e-07s 0.0000e+00s
-TTT 0.9| 7.9267e-02s -infs -infs -infs -infs -infs nans
-operation count| 133382000 133381000 132236096 896500 66625000.0 1318400000 329606606666
-operation count / it| 133382.0 133381.0 132236.096 1793.0 133250.0 131840.0 6592132.13332
-Relative error| 0.08 0.68 1.54 805.34 11.66 0.70 0.84
-Approximation value| 91.98% 32.32% -53.83% -80433.63% -1065.76% 29.91% 16.31%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.0659e-01 -inf -inf -inf -inf -inf
+Relative error| 8.3715e-02 6.7693e-01 1.5383e+00 8.0534e+02 1.1658e+01 6.9949e-01
+Approximation value| 1.0837e+02 1.6769e+02 2.5383e+02 8.0634e+04 1.2658e+03 1.6995e+02
+energy max| 9.3940e+03 2.4130e+04 3.2870e+04 7.4032e+06 8.9248e+04 1.5788e+04
+energy min| 7.0790e+03 8.8380e+03 1.1013e+04 3.6751e+06 7.2721e+04 8.6280e+03
+energy avg| 7.4332e+03 1.1502e+04 1.7410e+04 5.5307e+06 8.6818e+04 1.1657e+04
 
+computation time| 3.0306e-02 2.8420e-02 9.4553e-03 4.6013e-02 1.2034e-01 2.2000e-07
+operation count| 1.3338e+08 1.3338e+08 1.3224e+08 8.9650e+05 6.6625e+07 1.3184e+09
+operation count / it| 1.3338e+05 1.3338e+05 1.3224e+05 1.7930e+03 1.3325e+05 1.3184e+05
 
 =====================
 results of running ulysses22 with config_pareto_curve_TSP_point0.yaml:
 logfile discriminator: None
+=====================
 reference energy 7013.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 7725.0000 407547.0000 382877.0000 18162038.0000 122716.0000 18856.0000 30803.0000
-energy min| 7725.0000 11289.0000 73577.0000 11060978.0000 117137.0000 9558.0000 14266.0000
-energy avg| 7725.0000 25089.6309 192595.5156 14677178.0000 122213.9922 14015.3398 22621.9297
-computation time| 3.9821e-02s 4.6456e-02s 1.9116e-02s 4.6977e-02s 2.0636e-01s 2.2000e-07s 0.0000e+00s
-TTT 0.9| -infs -infs -infs -infs -infs -infs nans
-operation count| 472874000 472873000 470926448 1694500 236314000.0 4699640000 1174933526075
-operation count / it| 472874.0 472873.0 470926.448 3389.0 472628.0 469964.0 23498670.5215
-Relative error| 0.10 2.58 26.46 2091.85 16.43 1.00 2.23
-Approximation value| 89.85% -157.76% -2546.26% -209085.30% -1542.68% 0.15% -122.57%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| -inf -inf -inf -inf -inf -inf
+Relative error| 1.2619e-01 2.5693e+00 2.6463e+01 2.0919e+03 1.6427e+01 1.0066e+00
+Approximation value| 1.1262e+02 3.5693e+02 2.7463e+03 2.0929e+05 1.7427e+03 2.0066e+02
+energy max| 7.8980e+03 4.0755e+05 3.8288e+05 1.8162e+07 1.2272e+05 1.8856e+04
+energy min| 7.8980e+03 1.1289e+04 7.3577e+04 1.1061e+07 1.1714e+05 9.5580e+03
+energy avg| 7.8980e+03 2.5031e+04 1.9260e+05 1.4677e+07 1.2221e+05 1.4072e+04
 
+computation time| 3.9689e-02 3.6647e-02 1.3282e-02 5.5404e-02 2.4588e-01 2.2000e-07
+operation count| 4.7287e+08 4.7287e+08 4.7093e+08 1.6945e+06 2.3631e+08 4.6996e+09
+operation count / it| 4.7287e+05 4.7287e+05 4.7093e+05 3.3890e+03 4.7263e+05 4.6996e+05
 =================================================
 ======= Simulation point 1 =======
 
 =====================
 results of running burma14 with config_pareto_curve_TSP_point1.yaml:
 logfile discriminator: None
+=====================
 reference energy 3323.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 4648.0000 7760.0000 8616.0000 2031454.0000 35308.0000 4222.0000 6640.0000
-energy min| 3323.0000 3965.0000 5155.0000 1341649.0000 26181.0000 3346.0000 3838.0000
-energy avg| 3398.6799 5477.0098 6574.6201 1653048.0000 34019.8906 3810.0200 5121.3198
-computation time| 1.1724e-01s 1.4461e-01s 3.7970e-02s 6.0961e-02s 1.1773e-01s 1.1000e-06s 0.0000e+00s
-TTT 0.9| 1.6774e-01s -infs -infs -infs -infs 1.9382e-05s nans
-operation count| 393010000 393005000 388197616 1373000 78500000.0 3871000000 290045220886
-operation count / it| 78602.0 78601.0 77639.5232 1373.0 78500.0 77420.0 5800904.41772
-Relative error| 0.02 0.65 0.98 496.46 9.24 0.15 0.54
-Approximation value| 97.72% 35.18% 2.15% -49545.65% -823.77% 85.34% 45.88%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 2.2675e-01 -inf -inf -inf -inf 2.0388e-05
+Relative error| 2.4315e-02 6.3977e-01 9.7852e-01 4.9646e+02 9.2377e+00 1.4893e-01
+Approximation value| 1.0243e+02 1.6398e+02 1.9785e+02 4.9746e+04 1.0238e+03 1.1489e+02
+energy max| 4.6480e+03 7.7600e+03 8.6160e+03 2.0315e+06 3.5308e+04 4.2850e+03
+energy min| 3.3230e+03 3.9650e+03 5.1550e+03 1.3416e+06 2.6181e+04 3.3860e+03
+energy avg| 3.4038e+03 5.4489e+03 6.5746e+03 1.6530e+06 3.4020e+04 3.8179e+03
 
+computation time| 1.4751e-01 1.4526e-01 5.8236e-02 1.0262e-01 1.9216e-01 1.1000e-06
+operation count| 3.9301e+08 3.9300e+08 3.8820e+08 1.3730e+06 7.8500e+07 3.8710e+09
+operation count / it| 7.8602e+04 7.8601e+04 7.7640e+04 1.3730e+03 7.8500e+04 7.7420e+04
 
 =====================
 results of running ulysses16 with config_pareto_curve_TSP_point1.yaml:
 logfile discriminator: None
+=====================
 reference energy 6859.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 8829.0000 14357.0000 15762.0000 7294460.0000 89248.0000 11206.0000 15112.0000
-energy min| 6875.0000 8102.0000 10103.0000 3361211.0000 72721.0000 7048.0000 8254.0000
-energy avg| 7144.6299 10663.1504 12957.2305 5300215.5000 86818.3672 8570.5000 11860.0703
-computation time| 1.2545e-01s 1.5238e-01s 4.5571e-02s 6.3479e-02s 1.5927e-01s 1.1000e-06s 0.0000e+00s
-TTT 0.9| 1.9285e-01s -infs -infs -infs -infs 6.9803e-05s nans
-operation count| 666910000 666905000 660652096 1793000 133250000.0 6592000000 494409909949
-operation count / it| 133382.0 133381.0 132130.4192 1793.0 133250.0 131840.0 9888198.19898
-Relative error| 0.04 0.55 0.89 771.74 11.66 0.25 0.73
-Approximation value| 95.84% 44.54% 11.09% -77073.88% -1065.76% 75.05% 27.09%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.7769e-01 -inf -inf -inf -inf 8.1869e-05
+Relative error| 4.0643e-02 5.5524e-01 8.8908e-01 7.7174e+02 1.1658e+01 2.4699e-01
+Approximation value| 1.0406e+02 1.5552e+02 1.8891e+02 7.7274e+04 1.2658e+03 1.2470e+02
+energy max| 9.6230e+03 1.4357e+04 1.5762e+04 7.2945e+06 8.9248e+04 1.1206e+04
+energy min| 6.8750e+03 8.1020e+03 1.0103e+04 3.3612e+06 7.2721e+04 7.0480e+03
+energy avg| 7.1378e+03 1.0667e+04 1.2957e+04 5.3002e+06 8.6818e+04 8.5531e+03
 
+computation time| 1.5095e-01 1.4181e-01 5.0649e-02 9.0332e-02 2.3979e-01 1.1000e-06
+operation count| 6.6691e+08 6.6690e+08 6.6065e+08 1.7930e+06 1.3325e+08 6.5920e+09
+operation count / it| 1.3338e+05 1.3338e+05 1.3213e+05 1.7930e+03 1.3325e+05 1.3184e+05
 
 =====================
 results of running ulysses22 with config_pareto_curve_TSP_point1.yaml:
 logfile discriminator: None
+=====================
 reference energy 7013.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 7833.0000 15615.0000 22581.0000 17803980.0000 122716.0000 11796.0000 31253.0000
-energy min| 7833.0000 10201.0000 13811.0000 11949078.0000 117137.0000 7851.0000 13528.0000
-energy avg| 7833.0000 12866.7598 16693.5898 14918035.0000 122213.9922 9488.2803 22122.6992
-computation time| 1.8835e-01s 2.1983e-01s 9.5713e-02s 9.3210e-02s 4.1070e-01s 1.1000e-06s 0.0000e+00s
-TTT 0.9| -infs -infs -infs -infs -infs -infs nans
-operation count| 2364370000 2364365000 2352750448 3389000 472628000.0 23498200000 1762400289025
-operation count / it| 472874.0 472873.0 470550.0896 3389.0 472628.0 469964.0 35248005.7805
-Relative error| 0.12 0.83 1.38 2126.20 16.43 0.35 2.15
-Approximation value| 88.31% 16.53% -38.04% -212519.73% -1542.68% 64.70% -115.45%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| -inf -inf -inf -inf -inf -inf
+Relative error| 1.7339e-01 8.3708e-01 1.3804e+00 2.1262e+03 1.6427e+01 3.5294e-01
+Approximation value| 1.1734e+02 1.8371e+02 2.3804e+02 2.1272e+05 1.7427e+03 1.3529e+02
+energy max| 8.2290e+03 1.6287e+04 2.2581e+04 1.7804e+07 1.2272e+05 1.1674e+04
+energy min| 8.2290e+03 9.8430e+03 1.3811e+04 1.1949e+07 1.1714e+05 7.8510e+03
+energy avg| 8.2290e+03 1.2883e+04 1.6694e+04 1.4918e+07 1.2221e+05 9.4881e+03
 
+computation time| 2.2826e-01 1.9611e-01 6.8131e-02 1.1330e-01 5.9704e-01 1.1000e-06
+operation count| 2.3644e+09 2.3644e+09 2.3528e+09 3.3890e+06 4.7263e+08 2.3498e+10
+operation count / it| 4.7287e+05 4.7287e+05 4.7055e+05 3.3890e+03 4.7263e+05 4.6996e+05
 =================================================
 ======= Simulation point 2 =======
 
 =====================
 results of running burma14 with config_pareto_curve_TSP_point2.yaml:
 logfile discriminator: None
+=====================
 reference energy 3323.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 4648.0000 7467.0000 8616.0000 2003891.0000 35308.0000 4103.0000 6141.0000
-energy min| 3323.0000 3933.0000 5180.0000 1352793.0000 26181.0000 3323.0000 3576.0000
-energy avg| 3384.3401 5119.2700 6567.8701 1639040.5000 33969.4492 3791.4700 4969.5498
-computation time| 2.2720e-01s 2.8203e-01s 7.8148e-02s 3.0278e-01s 5.7719e-01s 2.2000e-06s 0.0000e+00s
-TTT 0.9| 2.9838e-01s -infs -infs -infs -infs 5.8108e-05s 0.0000e+00s
-operation count| 786020000 786010000 776317616 6865000 392500000.0 7742000000 385528628591
-operation count / it| 78602.0 78601.0 77631.7616 1373.0 78500.0 77420.0 7710572.57182
-Relative error| 0.02 0.54 0.98 492.24 9.22 0.14 0.50
-Approximation value| 98.15% 45.94% 2.35% -49124.12% -822.25% 85.90% 50.45%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 2.9471e-01 -inf -inf -inf -inf 5.4373e-05
+Relative error| 7.1231e-03 5.4004e-01 9.7649e-01 4.9224e+02 9.2225e+00 1.4615e-01
+Approximation value| 1.0071e+02 1.5400e+02 1.9765e+02 4.9324e+04 1.0223e+03 1.1461e+02
+energy max| 3.4130e+03 7.4670e+03 8.6160e+03 2.0039e+06 3.5308e+04 4.3020e+03
+energy min| 3.3230e+03 3.8250e+03 5.1800e+03 1.3528e+06 2.6181e+04 3.3860e+03
+energy avg| 3.3467e+03 5.1176e+03 6.5679e+03 1.6390e+06 3.3969e+04 3.8086e+03
 
+computation time| 2.9471e-01 2.9047e-01 1.1788e-01 4.9448e-01 9.4677e-01 2.2000e-06
+operation count| 7.8602e+08 7.8601e+08 7.7632e+08 6.8650e+06 3.9250e+08 7.7420e+09
+operation count / it| 7.8602e+04 7.8601e+04 7.7632e+04 1.3730e+03 7.8500e+04 7.7420e+04
 
 =====================
 results of running ulysses16 with config_pareto_curve_TSP_point2.yaml:
 logfile discriminator: None
+=====================
 reference energy 6859.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 9144.0000 12877.0000 15528.0000 7133476.0000 89248.0000 8732.0000 14424.0000
-energy min| 6875.0000 8127.0000 10103.0000 4023983.0000 72721.0000 7096.0000 8553.0000
-energy avg| 7129.4902 10386.3203 12917.7402 5414270.0000 86818.3672 7741.6401 11690.2100
-computation time| 2.4506e-01s 3.0007e-01s 8.9604e-02s 3.0923e-01s 7.8894e-01s 2.2000e-06s 0.0000e+00s
-TTT 0.9| 2.4506e-01s -infs -infs -infs -infs 2.3519e-05s nans
-operation count| 1333820000 1333810000 1321172096 8965000 666250000.0 13184000000 659213213236
-operation count / it| 133382.0 133381.0 132117.2096 1793.0 133250.0 131840.0 13184264.26472
-Relative error| 0.04 0.51 0.88 788.37 11.66 0.13 0.70
-Approximation value| 96.06% 48.57% 11.67% -78736.73% -1065.76% 87.13% 29.56%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 3.0549e-01 -inf -inf -inf -inf 2.5298e-05
+Relative error| 3.8637e-02 5.1080e-01 8.8333e-01 7.8837e+02 1.1658e+01 1.3357e-01
+Approximation value| 1.0386e+02 1.5108e+02 1.8833e+02 7.8937e+04 1.2658e+03 1.1336e+02
+energy max| 7.3980e+03 1.3118e+04 1.5528e+04 7.1335e+06 8.9248e+04 8.7320e+03
+energy min| 6.8890e+03 8.1270e+03 1.0103e+04 4.0240e+06 7.2721e+04 7.0920e+03
+energy avg| 7.1240e+03 1.0363e+04 1.2918e+04 5.4143e+06 8.6818e+04 7.7751e+03
 
+computation time| 3.0549e-01 2.9319e-01 1.0118e-01 4.6250e-01 1.2396e+00 2.2000e-06
+operation count| 1.3338e+09 1.3338e+09 1.3212e+09 8.9650e+06 6.6625e+08 1.3184e+10
+operation count / it| 1.3338e+05 1.3338e+05 1.3212e+05 1.7930e+03 1.3325e+05 1.3184e+05
 
 =====================
 results of running ulysses22 with config_pareto_curve_TSP_point2.yaml:
 logfile discriminator: None
+=====================
 reference energy 7013.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 7435.0000 16224.0000 20671.0000 17818500.0000 122716.0000 10729.0000 30217.0000
-energy min| 7435.0000 9471.0000 13811.0000 11555287.0000 117137.0000 7393.0000 13915.0000
-energy avg| 7435.0000 12601.5498 16595.8691 14538779.0000 122213.9922 8414.0801 20638.2500
-computation time| 3.8114e-01s 4.4300e-01s 1.9328e-01s 4.6791e-01s 2.0501e+00s 2.2000e-06s 0.0000e+00s
-TTT 0.9| 3.8114e-01s -infs -infs -infs -infs 7.9255e-05s nans
-operation count| 4728740000 4728730000 4705030448 16945000 2363140000.0 46996400000 2349867051976
-operation count / it| 472874.0 472873.0 470503.0448 3389.0 472628.0 469964.0 46997341.03952
-Relative error| 0.06 0.80 1.37 2072.12 16.43 0.20 1.94
-Approximation value| 93.98% 20.31% -36.64% -207111.84% -1542.68% 80.02% -94.29%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 4.8219e-01 -inf -inf -inf -inf 7.9255e-05
+Relative error| 4.2778e-02 7.8595e-01 1.3664e+00 2.0721e+03 1.6427e+01 1.9873e-01
+Approximation value| 1.0428e+02 1.7860e+02 2.3664e+02 2.0731e+05 1.7427e+03 1.1987e+02
+energy max| 7.3130e+03 1.5396e+04 2.0671e+04 1.7818e+07 1.2272e+05 1.0501e+04
+energy min| 7.3130e+03 9.4710e+03 1.3811e+04 1.1555e+07 1.1714e+05 7.3930e+03
+energy avg| 7.3130e+03 1.2525e+04 1.6596e+04 1.4539e+07 1.2221e+05 8.4067e+03
 
+computation time| 4.8219e-01 4.0045e-01 1.3325e-01 5.8514e-01 2.9781e+00 2.2000e-06
+operation count| 4.7287e+09 4.7287e+09 4.7050e+09 1.6945e+07 2.3631e+09 4.6996e+10
+operation count / it| 4.7287e+05 4.7287e+05 4.7050e+05 3.3890e+03 4.7263e+05 4.6996e+05
 =================================================
 ======= Simulation point 3 =======
 
 =====================
 results of running burma14 with config_pareto_curve_TSP_point3.yaml:
 logfile discriminator: None
+=====================
 reference energy 3323.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 3346.0000 6356.0000 8616.0000 2020581.0000 35308.0000 3958.0000 6165.0000
-energy min| 3336.0000 4050.0000 5180.0000 1352444.0000 26181.0000 3386.0000 3987.0000
-energy avg| 3345.8999 5018.5000 6551.3901 1617258.7500 34019.8906 3678.4900 4921.1602
-computation time| 3.4086e-01s 4.2303e-01s 3.9049e-01s 6.0335e-01s 1.1538e+00s 1.1000e-05s 0.0000e+00s
-TTT 0.9| 3.4086e-01s -infs -infs -infs -infs 2.7187e-04s nans
-operation count| 1179030000 1179015000 3881277616 13730000 785000000.0 38710000000 483884705396
-operation count / it| 78602.0 78601.0 77625.55232 1373.0 78500.0 77420.0 9677694.10792
-Relative error| 0.01 0.51 0.97 485.69 9.24 0.11 0.48
-Approximation value| 99.31% 48.98% 2.85% -48468.64% -823.77% 89.30% 51.91%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 4.8154e-01 -inf -inf -inf -inf 3.1170e-04
+Relative error| 6.8613e-03 5.0876e-01 9.7153e-01 4.8569e+02 9.2377e+00 1.1158e-01
+Approximation value| 1.0069e+02 1.5088e+02 1.9715e+02 4.8669e+04 1.0238e+03 1.1116e+02
+energy max| 3.3460e+03 6.2060e+03 8.6160e+03 2.0206e+06 3.5308e+04 4.1080e+03
+energy min| 3.3360e+03 4.0500e+03 5.1800e+03 1.3524e+06 2.6181e+04 3.3860e+03
+energy avg| 3.3458e+03 5.0136e+03 6.5514e+03 1.6173e+06 3.4020e+04 3.6938e+03
 
+computation time| 4.8154e-01 4.5613e-01 5.1944e-01 1.0060e+00 1.9703e+00 1.1000e-05
+operation count| 1.1790e+09 1.1790e+09 3.8813e+09 1.3730e+07 7.8500e+08 3.8710e+10
+operation count / it| 7.8602e+04 7.8601e+04 7.7626e+04 1.3730e+03 7.8500e+04 7.7420e+04
 
 =====================
 results of running ulysses16 with config_pareto_curve_TSP_point3.yaml:
 logfile discriminator: None
+=====================
 reference energy 6859.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 7491.0000 12133.0000 15528.0000 7132099.0000 89248.0000 8691.0000 16254.0000
-energy min| 6875.0000 8239.0000 10103.0000 4041537.0000 72721.0000 7200.0000 8616.0000
-energy avg| 7202.6499 10434.3096 12919.4404 5440164.0000 86818.3672 7534.6802 11481.6201
-computation time| 3.6636e-01s 4.4980e-01s 4.8164e-01s 6.2322e-01s 1.5814e+00s 1.1000e-05s 0.0000e+00s
-TTT 0.9| 3.6636e-01s -infs -infs -infs -infs 3.4468e-05s nans
-operation count| 2000730000 2000715000 6605332096 17930000 1332500000.0 65920000000 824016516526
-operation count / it| 133382.0 133381.0 132106.64192 1793.0 133250.0 131840.0 16480330.33052
-Relative error| 0.05 0.52 0.88 792.14 11.66 0.10 0.67
-Approximation value| 94.99% 47.87% 11.64% -79114.24% -1065.76% 90.15% 32.61%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 4.6375e-01 -inf -inf -inf -inf 3.9794e-05
+Relative error| 4.5505e-02 5.1632e-01 8.8357e-01 7.9214e+02 1.1658e+01 1.0455e-01
+Approximation value| 1.0455e+02 1.5163e+02 1.8836e+02 7.9314e+04 1.2658e+03 1.1045e+02
+energy max| 8.1510e+03 1.2874e+04 1.5528e+04 7.1321e+06 8.9248e+04 8.4710e+03
+energy min| 6.8750e+03 8.1810e+03 1.0103e+04 4.0415e+06 7.2721e+04 7.1520e+03
+energy avg| 7.1711e+03 1.0400e+04 1.2919e+04 5.4402e+06 8.6818e+04 7.5761e+03
 
+computation time| 4.6375e-01 4.3752e-01 4.8357e-01 9.1101e-01 2.5253e+00 1.1000e-05
+operation count| 2.0007e+09 2.0007e+09 6.6053e+09 1.7930e+07 1.3325e+09 6.5920e+10
+operation count / it| 1.3338e+05 1.3338e+05 1.3211e+05 1.7930e+03 1.3325e+05 1.3184e+05
 
 =====================
 results of running ulysses22 with config_pareto_curve_TSP_point3.yaml:
 logfile discriminator: None
+=====================
 reference energy 7013.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 7313.0000 15703.0000 20671.0000 17858786.0000 122716.0000 9173.0000 25939.0000
-energy min| 7313.0000 9197.0000 13811.0000 11925736.0000 117137.0000 7489.0000 13773.0000
-energy avg| 7313.0000 12366.2500 16529.8105 14605623.0000 122213.9922 8220.0703 19470.2891
-computation time| 6.0165e-01s 7.1093e-01s 9.7966e-01s 9.6126e-01s 4.0914e+00s 1.1000e-05s 0.0000e+00s
-TTT 0.9| 6.0165e-01s -infs -infs -infs -infs 2.5074e-03s nans
-operation count| 7093110000 7093095000 23523270448 33890000 4726280000.0 234982000000 2937333814932
-operation count / it| 472874.0 472873.0 470465.40896 3389.0 472628.0 469964.0 58746676.29864
-Relative error| 0.04 0.76 1.36 2081.65 16.43 0.17 1.78
-Approximation value| 95.72% 23.67% -35.70% -208064.98% -1542.68% 82.79% -77.63%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 7.2993e-01 -inf -inf -inf -inf 2.5074e-03
+Relative error| 3.8215e-02 7.6858e-01 1.3570e+00 2.0816e+03 1.6427e+01 1.8026e-01
+Approximation value| 1.0382e+02 1.7686e+02 2.3570e+02 2.0826e+05 1.7427e+03 1.1803e+02
+energy max| 7.2810e+03 1.5703e+04 2.0671e+04 1.7859e+07 1.2272e+05 9.1620e+03
+energy min| 7.2810e+03 9.9490e+03 1.3811e+04 1.1926e+07 1.1714e+05 7.5250e+03
+energy avg| 7.2810e+03 1.2403e+04 1.6530e+04 1.4606e+07 1.2221e+05 8.2772e+03
 
+computation time| 7.2993e-01 6.0493e-01 6.6157e-01 1.1534e+00 6.1513e+00 1.1000e-05
+operation count| 7.0931e+09 7.0931e+09 2.3523e+10 3.3890e+07 4.7263e+09 2.3498e+11
+operation count / it| 4.7287e+05 4.7287e+05 4.7047e+05 3.3890e+03 4.7263e+05 4.6996e+05
 =================================================
 ======= Simulation point 4 =======
 
 =====================
 results of running burma14 with config_pareto_curve_TSP_point4.yaml:
 logfile discriminator: None
+=====================
 reference energy 3323.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 3346.0000 6357.0000 8616.0000 1968778.0000 35308.0000 4108.0000 6051.0000
-energy min| 3346.0000 3699.0000 5180.0000 1371265.0000 26181.0000 3386.0000 3773.0000
-energy avg| 3346.0000 4861.4102 6551.3901 1614706.8750 33994.6719 3537.2300 4836.5298
-computation time| 1.1350e+00s 1.4034e+00s 7.6999e-01s 3.0330e+00s 5.8022e+00s 2.2000e-05s 0.0000e+00s
-TTT 0.9| 1.1350e+00s -infs -infs -infs -infs 8.4150e-05s nans
-operation count| 3930100000 3930050000 7762477616 68650000 3925000000.0 77420000000 579843704162
-operation count / it| 78602.0 78601.0 77624.77616 1373.0 78500.0 77420.0 11596874.08324
-Relative error| 0.01 0.46 0.97 484.92 9.23 0.06 0.46
-Approximation value| 99.31% 53.70% 2.85% -48391.84% -823.01% 93.55% 54.45%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.4713e+00 -inf -inf -inf -inf 6.6912e-05
+Relative error| 6.9215e-03 4.6778e-01 9.7153e-01 4.8492e+02 9.2301e+00 6.5348e-02
+Approximation value| 1.0069e+02 1.4678e+02 1.9715e+02 4.8592e+04 1.0230e+03 1.0653e+02
+energy max| 3.3460e+03 6.3570e+03 8.6160e+03 1.9688e+06 3.5308e+04 4.1080e+03
+energy min| 3.3460e+03 3.6990e+03 5.1800e+03 1.3713e+06 2.6181e+04 3.3860e+03
+energy avg| 3.3460e+03 4.8774e+03 6.5514e+03 1.6147e+06 3.3995e+04 3.5402e+03
 
+computation time| 1.4713e+00 1.4437e+00 9.1427e-01 4.6777e+00 9.7602e+00 2.2000e-05
+operation count| 3.9301e+09 3.9300e+09 7.7625e+09 6.8650e+07 3.9250e+09 7.7420e+10
+operation count / it| 7.8602e+04 7.8601e+04 7.7625e+04 1.3730e+03 7.8500e+04 7.7420e+04
 
 =====================
 results of running ulysses16 with config_pareto_curve_TSP_point4.yaml:
 logfile discriminator: None
+=====================
 reference energy 6859.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 7323.0000 12895.0000 15528.0000 7618687.0000 89248.0000 9038.0000 13923.0000
-energy min| 6903.0000 8034.0000 10103.0000 3762250.0000 72721.0000 7269.0000 8408.0000
-energy avg| 7069.7798 10118.6396 12919.4404 5463467.5000 86818.3672 7436.4199 11068.7900
-computation time| 1.2521e+00s 1.5197e+00s 8.9682e-01s 3.1366e+00s 7.9123e+00s 2.2000e-05s 0.0000e+00s
-TTT 0.9| 1.2521e+00s -infs -infs -infs -infs 4.4000e-05s nans
-operation count| 6669100000 6669050000 13210532096 89650000 6662500000.0 131840000000 988819819814
-operation count / it| 133382.0 133381.0 132105.32096 1793.0 133250.0 131840.0 19776396.39628
-Relative error| 0.03 0.48 0.88 795.54 11.66 0.08 0.61
-Approximation value| 96.93% 52.48% 11.64% -79453.99% -1065.76% 91.58% 38.62%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.5255e+00 -inf -inf -inf -inf 3.6011e-05
+Relative error| 3.1984e-02 4.6895e-01 8.8357e-01 7.9554e+02 1.1658e+01 7.8421e-02
+Approximation value| 1.0320e+02 1.4689e+02 1.8836e+02 7.9654e+04 1.2658e+03 1.0784e+02
+energy max| 7.3230e+03 1.2895e+04 1.5528e+04 7.6187e+06 8.9248e+04 8.5460e+03
+energy min| 6.9030e+03 8.0340e+03 1.0103e+04 3.7622e+06 7.2721e+04 7.2690e+03
+energy avg| 7.0784e+03 1.0076e+04 1.2919e+04 5.4635e+06 8.6818e+04 7.3969e+03
 
+computation time| 1.5255e+00 1.4411e+00 9.4611e-01 4.5660e+00 1.2654e+01 2.2000e-05
+operation count| 6.6691e+09 6.6690e+09 1.3211e+10 8.9650e+07 6.6625e+09 1.3184e+11
+operation count / it| 1.3338e+05 1.3338e+05 1.3211e+05 1.7930e+03 1.3325e+05 1.3184e+05
 
 =====================
 results of running ulysses22 with config_pareto_curve_TSP_point4.yaml:
 logfile discriminator: None
+=====================
 reference energy 7013.0
 =====================
 Simulation results:
-solver| bSB dSB SA inSituSA SCA BRIM Multiplicative
-energy max| 7483.0000 14840.0000 20611.0000 17005760.0000 122716.0000 8827.0000 25049.0000
-energy min| 7483.0000 9391.0000 13811.0000 12264810.0000 117137.0000 7468.0000 11835.0000
-energy avg| 7483.0000 11677.5703 16541.0605 14914204.0000 122158.2188 8175.7900 18937.4199
-computation time| 1.9927e+00s 2.3613e+00s 1.9517e+00s 4.8336e+00s 2.0595e+01s 2.2000e-05s 0.0000e+00s
-TTT 0.9| 1.9927e+00s -infs -infs -infs -infs 2.4818e-03s nans
-operation count| 23643700000 23643650000 47046070448 169450000 23631400000.0 469964000000 3524800577884
-operation count / it| 472874.0 472873.0 470460.70448 3389.0 472628.0 469964.0 70496011.55768
-Relative error| 0.07 0.67 1.36 2125.65 16.42 0.17 1.70
-Approximation value| 93.30% 33.49% -35.86% -212465.11% -1541.88% 83.42% -70.03%
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 2.3595e+00 -inf -inf -inf -inf -inf
+Relative error| 6.6876e-02 6.5643e-01 1.3586e+00 2.1257e+03 1.6419e+01 1.6746e-01
+Approximation value| 1.0669e+02 1.6564e+02 2.3586e+02 2.1267e+05 1.7419e+03 1.1675e+02
+energy max| 7.4820e+03 1.4113e+04 2.0611e+04 1.7006e+07 1.2272e+05 9.2090e+03
+energy min| 7.4820e+03 8.9990e+03 1.3811e+04 1.2265e+07 1.1714e+05 7.7280e+03
+energy avg| 7.4820e+03 1.1617e+04 1.6541e+04 1.4914e+07 1.2216e+05 8.1874e+03
+
+computation time| 2.3595e+00 1.9779e+00 1.2796e+00 5.6953e+00 2.8837e+01 2.2000e-05
+operation count| 2.3644e+10 2.3644e+10 4.7046e+10 1.6945e+08 2.3631e+10 4.6996e+11
+operation count / it| 4.7287e+05 4.7287e+05 4.7046e+05 3.3890e+03 4.7263e+05 4.6996e+05
+=================================================
+======= Simulation point 0 =======
+
+=====================
+results of running burma14 with config_pareto_curve_TSP_point0.yaml:
+logfile discriminator: None
+=====================
+reference energy 3323.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 6.5422e-02 -inf -inf -inf -inf -inf
+Relative error| 4.3539e-02 1.4573e+00 1.0660e+00 5.0465e+02 9.2225e+00 5.8369e-01
+Approximation value| 1.0435e+02 2.4573e+02 2.0660e+02 5.0565e+04 1.0223e+03 1.5837e+02
+energy max| 4.4960e+03 5.8129e+04 1.1551e+04 2.2138e+06 3.5308e+04 6.4350e+03
+energy min| 3.3230e+03 4.2200e+03 5.1490e+03 1.3803e+06 2.6181e+04 3.9900e+03
+energy avg| 3.4677e+03 8.1656e+03 6.8652e+03 1.6803e+06 3.3969e+04 5.2626e+03
+
+computation time| 3.0121e-02 2.9585e-02 9.8839e-03 4.8144e-02 9.4972e-02 2.2000e-07
+operation count| 7.8602e+07 7.8601e+07 7.7702e+07 6.8650e+05 3.9250e+07 7.7420e+08
+operation count / it| 7.8602e+04 7.8601e+04 7.7702e+04 1.3730e+03 7.8500e+04 7.7420e+04
+
+=====================
+results of running ulysses16 with config_pareto_curve_TSP_point0.yaml:
+logfile discriminator: None
+=====================
+reference energy 6859.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.0659e-01 -inf -inf -inf -inf -inf
+Relative error| 8.3715e-02 6.7693e-01 1.5383e+00 8.0534e+02 1.1658e+01 6.9949e-01
+Approximation value| 1.0837e+02 1.6769e+02 2.5383e+02 8.0634e+04 1.2658e+03 1.6995e+02
+energy max| 9.3940e+03 2.4130e+04 3.2870e+04 7.4032e+06 8.9248e+04 1.5788e+04
+energy min| 7.0790e+03 8.8380e+03 1.1013e+04 3.6751e+06 7.2721e+04 8.6280e+03
+energy avg| 7.4332e+03 1.1502e+04 1.7410e+04 5.5307e+06 8.6818e+04 1.1657e+04
+
+computation time| 3.0306e-02 2.8420e-02 9.4553e-03 4.6013e-02 1.2034e-01 2.2000e-07
+operation count| 1.3338e+08 1.3338e+08 1.3224e+08 8.9650e+05 6.6625e+07 1.3184e+09
+operation count / it| 1.3338e+05 1.3338e+05 1.3224e+05 1.7930e+03 1.3325e+05 1.3184e+05
+
+=====================
+results of running ulysses22 with config_pareto_curve_TSP_point0.yaml:
+logfile discriminator: None
+=====================
+reference energy 7013.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| -inf -inf -inf -inf -inf -inf
+Relative error| 1.2619e-01 2.5693e+00 2.6463e+01 2.0919e+03 1.6427e+01 1.0066e+00
+Approximation value| 1.1262e+02 3.5693e+02 2.7463e+03 2.0929e+05 1.7427e+03 2.0066e+02
+energy max| 7.8980e+03 4.0755e+05 3.8288e+05 1.8162e+07 1.2272e+05 1.8856e+04
+energy min| 7.8980e+03 1.1289e+04 7.3577e+04 1.1061e+07 1.1714e+05 9.5580e+03
+energy avg| 7.8980e+03 2.5031e+04 1.9260e+05 1.4677e+07 1.2221e+05 1.4072e+04
+
+computation time| 3.9689e-02 3.6647e-02 1.3282e-02 5.5404e-02 2.4588e-01 2.2000e-07
+operation count| 4.7287e+08 4.7287e+08 4.7093e+08 1.6945e+06 2.3631e+08 4.6996e+09
+operation count / it| 4.7287e+05 4.7287e+05 4.7093e+05 3.3890e+03 4.7263e+05 4.6996e+05
+=================================================
+======= Simulation point 1 =======
+
+=====================
+results of running burma14 with config_pareto_curve_TSP_point1.yaml:
+logfile discriminator: None
+=====================
+reference energy 3323.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 2.2675e-01 -inf -inf -inf -inf 2.0388e-05
+Relative error| 2.4315e-02 6.3977e-01 9.7852e-01 4.9646e+02 9.2377e+00 1.4893e-01
+Approximation value| 1.0243e+02 1.6398e+02 1.9785e+02 4.9746e+04 1.0238e+03 1.1489e+02
+energy max| 4.6480e+03 7.7600e+03 8.6160e+03 2.0315e+06 3.5308e+04 4.2850e+03
+energy min| 3.3230e+03 3.9650e+03 5.1550e+03 1.3416e+06 2.6181e+04 3.3860e+03
+energy avg| 3.4038e+03 5.4489e+03 6.5746e+03 1.6530e+06 3.4020e+04 3.8179e+03
+
+computation time| 1.4751e-01 1.4526e-01 5.8236e-02 1.0262e-01 1.9216e-01 1.1000e-06
+operation count| 3.9301e+08 3.9300e+08 3.8820e+08 1.3730e+06 7.8500e+07 3.8710e+09
+operation count / it| 7.8602e+04 7.8601e+04 7.7640e+04 1.3730e+03 7.8500e+04 7.7420e+04
+
+=====================
+results of running ulysses16 with config_pareto_curve_TSP_point1.yaml:
+logfile discriminator: None
+=====================
+reference energy 6859.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.7769e-01 -inf -inf -inf -inf 8.1869e-05
+Relative error| 4.0643e-02 5.5524e-01 8.8908e-01 7.7174e+02 1.1658e+01 2.4699e-01
+Approximation value| 1.0406e+02 1.5552e+02 1.8891e+02 7.7274e+04 1.2658e+03 1.2470e+02
+energy max| 9.6230e+03 1.4357e+04 1.5762e+04 7.2945e+06 8.9248e+04 1.1206e+04
+energy min| 6.8750e+03 8.1020e+03 1.0103e+04 3.3612e+06 7.2721e+04 7.0480e+03
+energy avg| 7.1378e+03 1.0667e+04 1.2957e+04 5.3002e+06 8.6818e+04 8.5531e+03
+
+computation time| 1.5095e-01 1.4181e-01 5.0649e-02 9.0332e-02 2.3979e-01 1.1000e-06
+operation count| 6.6691e+08 6.6690e+08 6.6065e+08 1.7930e+06 1.3325e+08 6.5920e+09
+operation count / it| 1.3338e+05 1.3338e+05 1.3213e+05 1.7930e+03 1.3325e+05 1.3184e+05
+
+=====================
+results of running ulysses22 with config_pareto_curve_TSP_point1.yaml:
+logfile discriminator: None
+=====================
+reference energy 7013.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| -inf -inf -inf -inf -inf -inf
+Relative error| 1.7339e-01 8.3708e-01 1.3804e+00 2.1262e+03 1.6427e+01 3.5294e-01
+Approximation value| 1.1734e+02 1.8371e+02 2.3804e+02 2.1272e+05 1.7427e+03 1.3529e+02
+energy max| 8.2290e+03 1.6287e+04 2.2581e+04 1.7804e+07 1.2272e+05 1.1674e+04
+energy min| 8.2290e+03 9.8430e+03 1.3811e+04 1.1949e+07 1.1714e+05 7.8510e+03
+energy avg| 8.2290e+03 1.2883e+04 1.6694e+04 1.4918e+07 1.2221e+05 9.4881e+03
+
+computation time| 2.2826e-01 1.9611e-01 6.8131e-02 1.1330e-01 5.9704e-01 1.1000e-06
+operation count| 2.3644e+09 2.3644e+09 2.3528e+09 3.3890e+06 4.7263e+08 2.3498e+10
+operation count / it| 4.7287e+05 4.7287e+05 4.7055e+05 3.3890e+03 4.7263e+05 4.6996e+05
+=================================================
+======= Simulation point 2 =======
+
+=====================
+results of running burma14 with config_pareto_curve_TSP_point2.yaml:
+logfile discriminator: None
+=====================
+reference energy 3323.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 2.9471e-01 -inf -inf -inf -inf 5.4373e-05
+Relative error| 7.1231e-03 5.4004e-01 9.7649e-01 4.9224e+02 9.2225e+00 1.4615e-01
+Approximation value| 1.0071e+02 1.5400e+02 1.9765e+02 4.9324e+04 1.0223e+03 1.1461e+02
+energy max| 3.4130e+03 7.4670e+03 8.6160e+03 2.0039e+06 3.5308e+04 4.3020e+03
+energy min| 3.3230e+03 3.8250e+03 5.1800e+03 1.3528e+06 2.6181e+04 3.3860e+03
+energy avg| 3.3467e+03 5.1176e+03 6.5679e+03 1.6390e+06 3.3969e+04 3.8086e+03
+
+computation time| 2.9471e-01 2.9047e-01 1.1788e-01 4.9448e-01 9.4677e-01 2.2000e-06
+operation count| 7.8602e+08 7.8601e+08 7.7632e+08 6.8650e+06 3.9250e+08 7.7420e+09
+operation count / it| 7.8602e+04 7.8601e+04 7.7632e+04 1.3730e+03 7.8500e+04 7.7420e+04
+
+=====================
+results of running ulysses16 with config_pareto_curve_TSP_point2.yaml:
+logfile discriminator: None
+=====================
+reference energy 6859.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 3.0549e-01 -inf -inf -inf -inf 2.5298e-05
+Relative error| 3.8637e-02 5.1080e-01 8.8333e-01 7.8837e+02 1.1658e+01 1.3357e-01
+Approximation value| 1.0386e+02 1.5108e+02 1.8833e+02 7.8937e+04 1.2658e+03 1.1336e+02
+energy max| 7.3980e+03 1.3118e+04 1.5528e+04 7.1335e+06 8.9248e+04 8.7320e+03
+energy min| 6.8890e+03 8.1270e+03 1.0103e+04 4.0240e+06 7.2721e+04 7.0920e+03
+energy avg| 7.1240e+03 1.0363e+04 1.2918e+04 5.4143e+06 8.6818e+04 7.7751e+03
+
+computation time| 3.0549e-01 2.9319e-01 1.0118e-01 4.6250e-01 1.2396e+00 2.2000e-06
+operation count| 1.3338e+09 1.3338e+09 1.3212e+09 8.9650e+06 6.6625e+08 1.3184e+10
+operation count / it| 1.3338e+05 1.3338e+05 1.3212e+05 1.7930e+03 1.3325e+05 1.3184e+05
+
+=====================
+results of running ulysses22 with config_pareto_curve_TSP_point2.yaml:
+logfile discriminator: None
+=====================
+reference energy 7013.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 4.8219e-01 -inf -inf -inf -inf 7.9255e-05
+Relative error| 4.2778e-02 7.8595e-01 1.3664e+00 2.0721e+03 1.6427e+01 1.9873e-01
+Approximation value| 1.0428e+02 1.7860e+02 2.3664e+02 2.0731e+05 1.7427e+03 1.1987e+02
+energy max| 7.3130e+03 1.5396e+04 2.0671e+04 1.7818e+07 1.2272e+05 1.0501e+04
+energy min| 7.3130e+03 9.4710e+03 1.3811e+04 1.1555e+07 1.1714e+05 7.3930e+03
+energy avg| 7.3130e+03 1.2525e+04 1.6596e+04 1.4539e+07 1.2221e+05 8.4067e+03
+
+computation time| 4.8219e-01 4.0045e-01 1.3325e-01 5.8514e-01 2.9781e+00 2.2000e-06
+operation count| 4.7287e+09 4.7287e+09 4.7050e+09 1.6945e+07 2.3631e+09 4.6996e+10
+operation count / it| 4.7287e+05 4.7287e+05 4.7050e+05 3.3890e+03 4.7263e+05 4.6996e+05
+=================================================
+======= Simulation point 3 =======
+
+=====================
+results of running burma14 with config_pareto_curve_TSP_point3.yaml:
+logfile discriminator: None
+=====================
+reference energy 3323.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 4.8154e-01 -inf -inf -inf -inf 3.1170e-04
+Relative error| 6.8613e-03 5.0876e-01 9.7153e-01 4.8569e+02 9.2377e+00 1.1158e-01
+Approximation value| 1.0069e+02 1.5088e+02 1.9715e+02 4.8669e+04 1.0238e+03 1.1116e+02
+energy max| 3.3460e+03 6.2060e+03 8.6160e+03 2.0206e+06 3.5308e+04 4.1080e+03
+energy min| 3.3360e+03 4.0500e+03 5.1800e+03 1.3524e+06 2.6181e+04 3.3860e+03
+energy avg| 3.3458e+03 5.0136e+03 6.5514e+03 1.6173e+06 3.4020e+04 3.6938e+03
+
+computation time| 4.8154e-01 4.5613e-01 5.1944e-01 1.0060e+00 1.9703e+00 1.1000e-05
+operation count| 1.1790e+09 1.1790e+09 3.8813e+09 1.3730e+07 7.8500e+08 3.8710e+10
+operation count / it| 7.8602e+04 7.8601e+04 7.7626e+04 1.3730e+03 7.8500e+04 7.7420e+04
+
+=====================
+results of running ulysses16 with config_pareto_curve_TSP_point3.yaml:
+logfile discriminator: None
+=====================
+reference energy 6859.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 4.6375e-01 -inf -inf -inf -inf 3.9794e-05
+Relative error| 4.5505e-02 5.1632e-01 8.8357e-01 7.9214e+02 1.1658e+01 1.0455e-01
+Approximation value| 1.0455e+02 1.5163e+02 1.8836e+02 7.9314e+04 1.2658e+03 1.1045e+02
+energy max| 8.1510e+03 1.2874e+04 1.5528e+04 7.1321e+06 8.9248e+04 8.4710e+03
+energy min| 6.8750e+03 8.1810e+03 1.0103e+04 4.0415e+06 7.2721e+04 7.1520e+03
+energy avg| 7.1711e+03 1.0400e+04 1.2919e+04 5.4402e+06 8.6818e+04 7.5761e+03
+
+computation time| 4.6375e-01 4.3752e-01 4.8357e-01 9.1101e-01 2.5253e+00 1.1000e-05
+operation count| 2.0007e+09 2.0007e+09 6.6053e+09 1.7930e+07 1.3325e+09 6.5920e+10
+operation count / it| 1.3338e+05 1.3338e+05 1.3211e+05 1.7930e+03 1.3325e+05 1.3184e+05
+
+=====================
+results of running ulysses22 with config_pareto_curve_TSP_point3.yaml:
+logfile discriminator: None
+=====================
+reference energy 7013.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 7.2993e-01 -inf -inf -inf -inf 2.5074e-03
+Relative error| 3.8215e-02 7.6858e-01 1.3570e+00 2.0816e+03 1.6427e+01 1.8026e-01
+Approximation value| 1.0382e+02 1.7686e+02 2.3570e+02 2.0826e+05 1.7427e+03 1.1803e+02
+energy max| 7.2810e+03 1.5703e+04 2.0671e+04 1.7859e+07 1.2272e+05 9.1620e+03
+energy min| 7.2810e+03 9.9490e+03 1.3811e+04 1.1926e+07 1.1714e+05 7.5250e+03
+energy avg| 7.2810e+03 1.2403e+04 1.6530e+04 1.4606e+07 1.2221e+05 8.2772e+03
+
+computation time| 7.2993e-01 6.0493e-01 6.6157e-01 1.1534e+00 6.1513e+00 1.1000e-05
+operation count| 7.0931e+09 7.0931e+09 2.3523e+10 3.3890e+07 4.7263e+09 2.3498e+11
+operation count / it| 4.7287e+05 4.7287e+05 4.7047e+05 3.3890e+03 4.7263e+05 4.6996e+05
+=================================================
+======= Simulation point 4 =======
+
+=====================
+results of running burma14 with config_pareto_curve_TSP_point4.yaml:
+logfile discriminator: None
+=====================
+reference energy 3323.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.4713e+00 -inf -inf -inf -inf 6.6912e-05
+Relative error| 6.9215e-03 4.6778e-01 9.7153e-01 4.8492e+02 9.2301e+00 6.5348e-02
+Approximation value| 1.0069e+02 1.4678e+02 1.9715e+02 4.8592e+04 1.0230e+03 1.0653e+02
+energy max| 3.3460e+03 6.3570e+03 8.6160e+03 1.9688e+06 3.5308e+04 4.1080e+03
+energy min| 3.3460e+03 3.6990e+03 5.1800e+03 1.3713e+06 2.6181e+04 3.3860e+03
+energy avg| 3.3460e+03 4.8774e+03 6.5514e+03 1.6147e+06 3.3995e+04 3.5402e+03
+
+computation time| 1.4713e+00 1.4437e+00 9.1427e-01 4.6777e+00 9.7602e+00 2.2000e-05
+operation count| 3.9301e+09 3.9300e+09 7.7625e+09 6.8650e+07 3.9250e+09 7.7420e+10
+operation count / it| 7.8602e+04 7.8601e+04 7.7625e+04 1.3730e+03 7.8500e+04 7.7420e+04
+
+=====================
+results of running ulysses16 with config_pareto_curve_TSP_point4.yaml:
+logfile discriminator: None
+=====================
+reference energy 6859.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 1.5255e+00 -inf -inf -inf -inf 3.6011e-05
+Relative error| 3.1984e-02 4.6895e-01 8.8357e-01 7.9554e+02 1.1658e+01 7.8421e-02
+Approximation value| 1.0320e+02 1.4689e+02 1.8836e+02 7.9654e+04 1.2658e+03 1.0784e+02
+energy max| 7.3230e+03 1.2895e+04 1.5528e+04 7.6187e+06 8.9248e+04 8.5460e+03
+energy min| 6.9030e+03 8.0340e+03 1.0103e+04 3.7622e+06 7.2721e+04 7.2690e+03
+energy avg| 7.0784e+03 1.0076e+04 1.2919e+04 5.4635e+06 8.6818e+04 7.3969e+03
+
+computation time| 1.5255e+00 1.4411e+00 9.4611e-01 4.5660e+00 1.2654e+01 2.2000e-05
+operation count| 6.6691e+09 6.6690e+09 1.3211e+10 8.9650e+07 6.6625e+09 1.3184e+11
+operation count / it| 1.3338e+05 1.3338e+05 1.3211e+05 1.7930e+03 1.3325e+05 1.3184e+05
+
+=====================
+results of running ulysses22 with config_pareto_curve_TSP_point4.yaml:
+logfile discriminator: None
+=====================
+reference energy 7013.0
+=====================
+Simulation results:
+solver| bSB dSB SA inSituSA SCA BRIM
+TTT 0.9| 2.3595e+00 -inf -inf -inf -inf -inf
+Relative error| 6.6876e-02 6.5643e-01 1.3586e+00 2.1257e+03 1.6419e+01 1.6746e-01
+Approximation value| 1.0669e+02 1.6564e+02 2.3586e+02 2.1267e+05 1.7419e+03 1.1675e+02
+energy max| 7.4820e+03 1.4113e+04 2.0611e+04 1.7006e+07 1.2272e+05 9.2090e+03
+energy min| 7.4820e+03 8.9990e+03 1.3811e+04 1.2265e+07 1.1714e+05 7.7280e+03
+energy avg| 7.4820e+03 1.1617e+04 1.6541e+04 1.4914e+07 1.2216e+05 8.1874e+03
+
+computation time| 2.3595e+00 1.9779e+00 1.2796e+00 5.6953e+00 2.8837e+01 2.2000e-05
+operation count| 2.3644e+10 2.3644e+10 4.7046e+10 1.6945e+08 2.3631e+10 4.6996e+11
+operation count / it| 4.7287e+05 4.7287e+05 4.7046e+05 3.3890e+03 4.7263e+05 4.6996e+05
