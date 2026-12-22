@@ -6,7 +6,6 @@ from abc import abstractmethod
 from ising.stages.model.ising import IsingModel
 from ising.solvers.base import SolverBase
 from ising.utils.HDF5Logger import HDF5Logger
-from ising.utils.numpy import triu_to_symm
 from ising.utils.flow import return_c0
 
 
@@ -95,16 +94,16 @@ class ballisticSB(SB):
         np.random.seed(seed)
 
         # Set up the model and initial states with the correct data type
-        J = np.array(triu_to_symm(model.J), dtype=np.float32)
+        J = np.array(model.J, dtype=np.float64)
         h = np.array(model.h)
         initial_state = np.array(initial_state)
-        x = np.zeros_like(initial_state, dtype=np.float32)
-        y = np.random.uniform(-0.1, 0.1, (model.num_variables,)).astype(np.float32)
+        x = np.zeros_like(initial_state, dtype=np.float64)
+        y = np.random.uniform(-0.1, 0.1, (model.num_variables,)).astype(np.float64)
 
         schema = {
-            "time": np.float32,
+            "time": np.float64,
             "energy": float,
-            "positions": (np.float32, (N,)),
+            "positions": (np.float64, (N,)),
         }
 
         with HDF5Logger(file, schema) as log:
@@ -225,16 +224,16 @@ class discreteSB(SB):
         np.random.seed(seed)
 
         # Set up the model and initial states with the correct data type
-        J = np.array(triu_to_symm(model.J), dtype=np.float32)
+        J = np.array(model.J, dtype=np.float64)
         h = np.array(model.h)
         initial_state = np.array(initial_state)
-        x = np.zeros_like(initial_state, dtype=np.float32)
-        y = np.random.uniform(-0.1, 0.1, (model.num_variables,)).astype(np.float32)
+        x = np.zeros_like(initial_state, dtype=np.float64)
+        y = np.random.uniform(-0.1, 0.1, (model.num_variables,)).astype(np.float64)
 
         schema = {
-            "time": np.float32,
-            "energy": np.float32,
-            "positions": (np.float32, (N,)),
+            "time": np.float64,
+            "energy": np.float64,
+            "positions": (np.float64, (N,)),
         }
 
         with HDF5Logger(file, schema) as log:

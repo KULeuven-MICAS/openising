@@ -61,7 +61,8 @@ class BiqMacParserStage(Stage):
         """
         data = False
         name = str(benchmark).split("/")[-1].split(".")[0]
-        G = nx.Graph(name=name)
+        G = nx.Graph()
+        G.name = name
         with benchmark.open() as f:
             for line in f:
                 if not data:

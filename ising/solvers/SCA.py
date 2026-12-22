@@ -7,7 +7,6 @@ from ising.stages import LOGGER
 from ising.solvers.base import SolverBase
 from ising.stages.model.ising import IsingModel
 from ising.utils.HDF5Logger import HDF5Logger
-from ising.utils.numpy import triu_to_symm
 from ising.utils.flow import return_q
 
 
@@ -66,7 +65,7 @@ class SCA(SolverBase):
             self.zero_en_length = num_iterations
         N = model.num_variables
         hs = np.zeros((N,))
-        J = triu_to_symm(model.J)
+        J = model.J
         flipped_states = []
         state = np.copy(np.sign(initial_state))
         if seed is None:

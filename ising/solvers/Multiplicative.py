@@ -8,7 +8,6 @@ from numba import njit
 from ising.solvers.base import SolverBase
 from ising.stages.model.ising import IsingModel
 from ising.utils.HDF5Logger import HDF5Logger
-from ising.utils.numpy import triu_to_symm
 
 @njit(cache=True)
 def _inner_loop_FE_numba(
@@ -62,7 +61,7 @@ def _inner_loop_FE_numba(
         flipped = False
         for k in range(n):
             v = state[k] + dt * dv[k]
-            v = min(max(v, np.float32(-1.0)), np.float32(1.0))
+            v = min(max(v, np.float64(-1.0)), np.float64(1.0))
             if np.sign(v) != np.sign(state[k]):
                 flipped = True
             new_state[k] = v
@@ -71,13 +70,13 @@ def _inner_loop_FE_numba(
 
         # convergence check every 10 iterations
         if i > 0 and i % 10 == 0:
-            largest = np.float32(0.0)
-            sq = np.float32(0.0)
+            largest = np.float64(0.0)
+            sq = np.float64(0.0)
             for k in range(n):
                 largest = max(largest, abs(new_state[k] - prev_sign[k]))
                 sq += prev_sign[k] * prev_sign[k]
             norm_prev = np.sqrt(sq)
-            max_change = largest / (norm_prev if norm_prev != 0 else np.float32(1.0))
+            max_change = largest / (norm_prev if norm_prev != 0 else np.float64(1.0))
 
         # Update log and move to next step
         for k in range(n):
@@ -135,16 +134,17 @@ class Multiplicative(SolverBase):
         @param voltage_delay_idx: the matrix containing the delay indices for each voltage.
         """
         self.num_variables = num_variables
-        self.dt = np.float32(dt)
+        self.dt = np.float64(dt)
         self.num_iterations = num_iterations
-        self.capacitance = np.float32(capacitance)
+        self.capacitance = np.float64(capacitance)
         self.current = current
         self.stop_criterion = stop_criterion
-        self.coupling = coupling.astype(np.float32)
-        # self.coupling_pos = coupling_pos.astype(np.float32)
-        # self.coupling_neg = coupling_neg.astype(np.float32)
+        self.coupling = coupling.astype(np.float64)
+        # self.coupling_pos = coupling_pos.astype(np.float64)
+        # self.coupling_neg = coupling_neg.astype(np.float64)
         self.voltage_delay_idx = voltage_delay_idx
-        self.tau_system = capacitance / (current * np.mean(np.sum(coupling, axis=1)))
+        mean_sum_coupling = np.mean(np.sum(coupling, axis=1))
+        self.tau_system = capacitance / ((current * mean_sum_coupling) if (current*mean_sum_coupling != 0) else 1e-8)
 
     def construct_voltage_delay(self, previous_states: np.ndarray) -> np.ndarray:
         """Generates a matrix of voltages taking into account what each voltage sees at the current time step.
@@ -159,7 +159,7 @@ class Multiplicative(SolverBase):
         @return: voltage matrix with all delays taken into account.
         """
         Voltages = np.zeros(
-            (self.num_variables + int(self.bias), self.num_variables + int(self.bias)), dtype=np.float32
+            (self.num_variables + int(self.bias), self.num_variables + int(self.bias)), dtype=np.float64
         )
 
         Voltages[: self.num_variables, : self.num_variables] = previous_states[
@@ -203,12 +203,12 @@ class Multiplicative(SolverBase):
             logging.log(
                 time=0.0,
                 state=np.sign(state[: model.num_variables]),
-                energy=model.evaluate(np.sign(state[: model.num_variables]).astype(np.float32)),
+                energy=model.evaluate(np.sign(state[: model.num_variables]).astype(np.float64)),
                 voltages=state[: model.num_variables],
             )
 
         # Set up new voltages
-        new_state = state.copy().astype(np.float32)
+        new_state = state.copy().astype(np.float64)
 
         # States needed for delay calculation. The newest state is always appended to the end of the list.
         previous_states = np.array([np.sign(state) for _ in range(total_delay + 1)])
@@ -251,15 +251,15 @@ class Multiplicative(SolverBase):
                 logging.log(
                     time=i * self.dt,
                     state=np.sign(new_state[: model.num_variables]),
-                    energy_convergence=model.evaluate(np.sign(new_state[: model.num_variables]).astype(np.float32)),
+                    energy_convergence=model.evaluate(np.sign(new_state[: model.num_variables]).astype(np.float64)),
                     voltages=new_state[: model.num_variables],
                 )
             if i * self.dt - time_zero >= self.tau_system:
                 time_zero = i * self.dt
                 nb_operations += 2 * model.num_variables**2 + 3 * model.num_variables
         return (
-            np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float32),
-            model.evaluate(np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float32)),
+            np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float64),
+            model.evaluate(np.where(new_state[: model.num_variables] >= 0, 1, -1).astype(np.float64)),
             i * self.dt,
             nb_operations,
         )
@@ -275,7 +275,7 @@ class Multiplicative(SolverBase):
             state,
             dv,
             self.dt,
-            np.float32(self.current / self.capacitance),
+            np.float64(self.current / self.capacitance),
             np.asarray(self.freeze_nodes, dtype=np.int64),
             bool(self.bias),
             self.num_iterations,
@@ -283,7 +283,7 @@ class Multiplicative(SolverBase):
             self.tau_system,
             2 * model.num_variables**2 + 3 * model.num_variables,
         )
-        sample = np.where(final_state[:model.num_variables] >= 0, 1, -1).astype(np.float32)
+        sample = np.where(final_state[:model.num_variables] >= 0, 1, -1).astype(np.float64)
         return sample, model.evaluate(sample), i * self.dt, nb_operations
 
 
@@ -296,6 +296,8 @@ class Multiplicative(SolverBase):
         cluster_threshold: float,
         init_cluster_size: float,
         end_cluster_size: float,
+        # T_init_Mult: float,
+        # cooling_rate_Mult: float,
         exponent: float = 3.0,
         cluster_choice: str = "random",
         current: float = 1.0,
@@ -305,8 +307,6 @@ class Multiplicative(SolverBase):
         accumulation_delay: float = 0.0,
         broadcast_delay: float = 0.0,
         delay_offset: float = 0.0,
-        combine_nodes: bool = False,
-        nb_splits: int = 2,
         sigma_J: float = -1.0,
         size_function: str = "exponential",
         file: pathlib.Path | None = None,
@@ -350,10 +350,6 @@ class Multiplicative(SolverBase):
         @param delay_offset: amount of delay due to the comparator, which offsets all the delays.
         @type sigma_J: float
         @param sigma_J: the standard deviation of mismatch in the coupling.
-        @type combine_nodes: bool
-        @param combine_nodes: whether nodes need to be flipped together.
-        @type nb_splits: int
-        @param nb_splits: if combine_nodes is True, the number of nodes that need to be flipped together.
         @type file: pathlib.Path|None
         @param file: the path to the logfile
         @rtype: tuple[np.ndarray, float, float, int, int]
@@ -370,11 +366,14 @@ class Multiplicative(SolverBase):
         else:
             new_model: IsingModel = model
             self.bias = np.int8(0)
+        if self.bias and init_cluster_size > 0.5:
+            init_cluster_size *= 0.5
+            end_cluster_size *= 0.5
         num_variables = model.num_variables
         self.freeze_nodes = model.freeze_spins
         # Only compute this once instead of twice
         self.non_frozen_nodes = np.setdiff1d(np.arange(num_variables), self.freeze_nodes)
-        coupling = triu_to_symm(new_model.J)
+        coupling = new_model.J
         # Include J mismatch
         if sigma_J != -1.0:
             coupling = coupling + np.random.normal(0.0, sigma_J, coupling.shape)
@@ -412,13 +411,8 @@ class Multiplicative(SolverBase):
                     )
 
         # Set the parameters for easy calling
-        if combine_nodes:
-            num_var = int((num_variables - len(self.freeze_nodes)) / nb_splits)
-            init_size = int(init_cluster_size * num_var)
-            end_size = int(end_cluster_size * num_var)
-        else:
-            init_size = int(init_cluster_size * model.num_non_frozen_variables)
-            end_size = int(end_cluster_size * model.num_non_frozen_variables)
+        init_size = int(init_cluster_size * model.num_non_frozen_variables)
+        end_size = int(end_cluster_size * model.num_non_frozen_variables)
         if end_size < 1:
             end_size = 1
         self.set_params(
@@ -446,28 +440,28 @@ class Multiplicative(SolverBase):
 
         # Set up the bias node and add noise to the initial voltages
         if self.bias:
-            v = np.empty(num_variables + 1, dtype=np.float32)
+            v = np.empty(num_variables + 1, dtype=np.float64)
             v[:-1] = initial_state
             v[-1] = 1.0
         else:
-            v = initial_state.astype(np.float32, copy=True)
+            v = initial_state.astype(np.float64, copy=True)
         # Schema for logging
         if nb_flipping == 1:
             schema = {
-                "time": np.float32,
-                "energy_best": np.float32,
-                "energy_convergence": np.float32,
-                "energy": np.float32,
+                "time": np.float64,
+                "energy_best": np.float64,
+                "energy_convergence": np.float64,
+                "energy": np.float64,
                 "state": (np.int8, (num_variables,)),
                 "state_in": (np.int8, (num_variables,)),
                 "state_out": (np.int8, (num_variables,)),
                 "cluster": (np.int8, (num_variables,)),
-                "voltages": (np.float32, (num_variables,)),
+                "voltages": (np.float64, (num_variables,)),
             }
         else:
             schema = {
-                "energy_best": np.float32,
-                "energy": np.float32,
+                "energy_best": np.float64,
+                "energy": np.float64,
                 "state_out": (np.int8, (num_variables,)),
                 "state_in": (np.int8, (num_variables,)),
                 "cluster": (np.int8, (num_variables,)),
@@ -509,7 +503,9 @@ class Multiplicative(SolverBase):
                     cluster=np.zeros(num_variables, dtype=np.int8),
                 )
             best_energy = np.inf
+            # prev_energy = np.inf
             best_sample = v[:num_variables].copy()
+            # prev_sample = best_sample
             if nb_flipping == 1:
                 logging = log
             else:
@@ -547,14 +543,12 @@ class Multiplicative(SolverBase):
                             end_size=end_size,
                             exponent=exponent,
                         ),
-                        combine_nodes=combine_nodes,
-                        nb_splits=nb_splits,
                         **additional_information,
                     )
                 v = best_sample.copy()
-                v[cluster] *= np.float32(-1.0)
+                v[cluster] *= np.float64(-1.0)
                 if self.bias:
-                    v = np.append(v, np.float32(1.0))
+                    v = np.append(v, np.float64(1.0))
                 # Log everything
                 if log.filename is not None:
                     log.log(
@@ -648,7 +642,7 @@ class Multiplicative(SolverBase):
         return cluster, 0
 
     def find_cluster_random(
-        self, cluster_size: int, combine_nodes: bool, nb_splits: int, **additional_information
+        self, cluster_size: int,**additional_information
     ) -> tuple[np.ndarray, int]:
         """Finds a random cluster of nodes to flip.
 
@@ -657,33 +651,11 @@ class Multiplicative(SolverBase):
         @rtype: tuple[np.ndarray, int]
         @return: the indices of the nodes in the cluster and the amount of operations.
         """
-        if combine_nodes:
-            cluster = self.generator(
-                np.setdiff1d(np.arange(int(self.num_variables / nb_splits)), self.freeze_nodes[::nb_splits]),
-                size=(cluster_size,),
-                replace=False,
-            )
-            state = additional_information["current_state"]
-            cluster_nodes = []
-            for cluster_elem in cluster:
-                replica_indices = nb_splits * cluster_elem + np.arange(nb_splits)
-                replica_states = state[replica_indices]
-                if np.all(replica_states == replica_states[0]) or not self.adjustments:
-                    # Replicas agree: flip the whole group.
-                    cluster_nodes.extend(replica_indices)
-                else:
-                    # Replicas disagree: flip the minority so the group ends up agreeing.
-                    target = np.sign(np.sum(replica_states))
-                    if target == 0:  # perfect tie: fall back to a reference replica
-                        target = replica_states[0]
-                    cluster_nodes.extend(replica_indices[replica_states != target])
-            cluster = np.array(cluster_nodes, dtype=int)
-        else:
-            cluster = self.generator(
-                self.non_frozen_nodes,
-                size=(cluster_size,),
-                replace=False,
-            )
+        cluster = self.generator(
+            self.non_frozen_nodes,
+            size=(cluster_size,),
+            replace=False,
+        )
         return cluster, self.num_variables
 
     # def find_cluster_weighted_mean(

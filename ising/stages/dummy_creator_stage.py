@@ -156,7 +156,8 @@ class DummyCreatorStage(Stage):
             p = [connectivity/(len(values)-1) for _ in values]
             p[ind] = 1.0 - connectivity
         J = np.random.choice(values, (N, N), p=p)
-
+        J = np.triu(J, k=1)
+        J = J+J.T
         # Map the J matrix to a graph
         graph = nx.Graph(name=name)
         graph.add_nodes_from(range(1, N + 1))  # Nodes are 1-indexed in the graph
@@ -165,7 +166,6 @@ class DummyCreatorStage(Stage):
                 if J[i, j] != 0:
                     graph.add_edge(i + 1, j + 1, weight=-J[i, j] * 2)
 
-        J = np.triu(J, k=1)  # Keep only upper triangle
         h = np.zeros((N,))  # No external field
         c = np.sum(J)  # Constant term for the Max Cut problem
         ising_model = IsingModel(J, h, c, name=name)

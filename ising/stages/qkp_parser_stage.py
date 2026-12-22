@@ -56,12 +56,13 @@ class QKPParserStage(Stage):
             profit[j, i] = value
         weight_edges = nx.get_edge_attributes(graph, "weight")
         weights = np.array([weight_edges[(i, i)] for i in range(N)])
-        capacity = graph.graph["capacity"]
-        return self.knapsack_to_ising(profit, capacity, weights, penalty_value)
+        capacity = graph.capacity
+        name = graph.name
+        return self.knapsack_to_ising(profit, capacity, weights, penalty_value, name)
 
     @staticmethod
     def QKP_parser(benchmark: pathlib.Path | str) -> tuple[nx.DiGraph, float]:
-        """! Creates undirected graph from QKP benchmark.
+        """Creates undirected graph from QKP benchmark.
 
         @type benchmark: pathlib.Path | str
         @param benchmark: benchmark that needs to be generated.
@@ -128,7 +129,9 @@ class QKPParserStage(Stage):
                         capacity_part = True
         best_found = QKPParserStage.get_optim_value(benchmark)
 
-        G = nx.Graph(capacity=capacity)
+        G = nx.Graph()
+        G.capacity = capacity
+        G.name = benchmark.split('/')[-1].split('.')[0]
         G.add_nodes_from(range(N))
         G.add_weighted_edges_from(
             ((i, j, profit[i, j]) for i in range(N) for j in range(i, N) if profit[i, j] != 0.0), weight="profit"
@@ -138,7 +141,7 @@ class QKPParserStage(Stage):
 
     @staticmethod
     def knapsack_to_ising(
-        profit: np.ndarray, capacity: int, weights: np.ndarray, penalty_value: float
+        profit: np.ndarray, capacity: int, weights: np.ndarray, penalty_value: float, name:str
     ) -> IsingModel:
         """!Generates an instance of the knapsack problem in the Ising form.
 
@@ -150,6 +153,8 @@ class QKPParserStage(Stage):
         @param weights: the weight of every item.
         @type penalty_value: float
         @param penalty_value: the penalty value for the constraint.
+        @type name: str
+        @param name: the name of the benchmark
         @rtype: IsingModel
         @return: the corresponding Ising model.
         """
@@ -158,8 +163,8 @@ class QKPParserStage(Stage):
         N = len(weights)
         nb_bits = int(np.floor(np.log2(capacity) + 1))
 
-        coupling = np.zeros((N + nb_bits, N + nb_bits))
-        h = np.zeros((N + nb_bits,))
+        coupling = np.zeros((N + nb_bits, N + nb_bits), dtype=np.float64)
+        h = np.zeros((N + nb_bits,), dtype=np.float64)
         constant = 0
 
         # Add profit terms
@@ -240,8 +245,7 @@ class QKPParserStage(Stage):
 
         constant += alpha * (capacity**2)
 
-        coupling = np.triu(coupling, 1)
-        model = IsingModel(coupling, h, constant, name="Knapsack")
+        model = IsingModel(coupling, h, constant, name=name)
 
         return model
 

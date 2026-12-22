@@ -60,7 +60,7 @@ class SASolver(SolverBase):
         # Set up schema and metadata for logging
         schema = {
             "time": np.float32,  # Scalar float
-            "energy": np.float32,  # Scalar float
+            "energy": np.float64,  # Scalar float
             "state": (np.int8, (model.num_variables,)),  # Vector of int8 (to hold -1 and 1)
             "change_state": np.bool_,  # Scalar boolean
         }
@@ -83,7 +83,7 @@ class SASolver(SolverBase):
 
             # Setup initial state and energy
             T = initial_temp
-            state = np.sign(initial_state).astype(np.float32)
+            state = np.sign(initial_state).astype(np.float64)
             energy = model.evaluate(state)
 
             if logger.filename is not None:

@@ -167,7 +167,7 @@ class MultiplicativeEvent(Multiplicative):
         t /= self.dv_scale
         nb_operations = int(t / self.time_per_ops) * (2 * model.num_variables**2 + 3 * model.num_variables)
 
-        sigmas = s[: model.num_variables].astype(np.float32)
+        sigmas = s[: model.num_variables].astype(np.float64)
         energy = model.evaluate(sigmas)
         if energy < self.cache_energy:
             self.cache_energy, self.cache_s, self.cache_f = energy, s, f

@@ -5,7 +5,6 @@ import pathlib
 from ising.solvers.base import SolverBase
 from ising.stages.model.ising import IsingModel
 from ising.utils.HDF5Logger import HDF5Logger
-from ising.utils.numpy import triu_to_symm
 
 ###
 # This code is adapted from the code of the BRIM paper: https://ieeexplore.ieee.org/document/9407038/,
@@ -21,9 +20,9 @@ class BRIM(SolverBase):
         self.name = "BRIM"
         self.end_prob = 2e-06
         self.sh_it_frac = 2e-04
-        self.fourth = np.float32(1 / 4)
-        self.three = np.float32(3)
-        self.two_thirds = np.float32(2 / 3)
+        self.fourth = np.float64(1 / 4)
+        self.three = np.float64(3)
+        self.two_thirds = np.float64(2 / 3)
 
     def Ka(self, time: float, end_time: float) -> float:
         """Returns the coupling annealing term.
@@ -35,7 +34,7 @@ class BRIM(SolverBase):
         @rtype: float
         @return: Ka, the coupling annealing term.
         """
-        return np.float32(1 - np.exp(-time / end_time))
+        return np.float64(1 - np.exp(-time / end_time))
 
     def choose_spinflips(self, voltages: np.ndarray):
         """ Chooses which spins to flip according to the flipping probability.
@@ -50,7 +49,7 @@ class BRIM(SolverBase):
         self.chosen_flips = random_v < self.p
         if self.bias:
             self.chosen_flips[-1] = False  # Do not flip the bias node
-        self.flip_voltages = np.where(self.chosen_flips, -np.abs(voltages), 0).astype(np.float32)
+        self.flip_voltages = np.where(self.chosen_flips, -np.abs(voltages), 0).astype(np.float64)
 
         # Reset counter for chosen flips
         self.flip_counts = np.where(self.chosen_flips, 0, self.flip_counts)
@@ -89,7 +88,7 @@ class BRIM(SolverBase):
         )
 
         # Compute the differential equation
-        dv = np.zeros_like(vt, dtype=np.float32)
+        dv = np.zeros_like(vt, dtype=np.float64)
         if self.do_flipping:
             flip = (self.flip_voltages - vt) / self.resistance
             dv = np.where(self.chosen_flips, flip / self.capacitance, 1 / self.capacitance * ((Ka * coupling) @ vt - z))
@@ -155,9 +154,9 @@ class BRIM(SolverBase):
         """
 
         # Set the time evaluations
-        dtBRIM = np.float32(dtBRIM)
+        dtBRIM = np.float64(dtBRIM)
         tend = dtBRIM * num_iterations
-        t_eval = np.linspace(0.0, tend, num_iterations, dtype=np.float32)
+        t_eval = np.linspace(0.0, tend, num_iterations, dtype=np.float64)
 
         # Transform the model to one with no h and mean variance of J
         if np.linalg.norm(model.h) >= 1e-10:
@@ -166,7 +165,7 @@ class BRIM(SolverBase):
         else:
             new_model = model
             self.bias = False
-        coupling = triu_to_symm(new_model.J).astype(np.float32) / resistance
+        coupling = new_model.J.astype(np.float64) / resistance
 
         res_average = np.mean(np.sum(coupling, axis=1))
         tau = capacitance/res_average
@@ -181,11 +180,11 @@ class BRIM(SolverBase):
             v = np.block([initial_state, 1.0])
         else:
             v = initial_state
-        v = v.astype(np.float32)
+        v = v.astype(np.float64)
         # Schema for the logging
         schema = {
             "time": float,
-            "energy": np.float32,
+            "energy": np.float64,
         }
 
         # Set up the flipping probability
@@ -197,12 +196,12 @@ class BRIM(SolverBase):
         self.p = probability_start
         # Set all parameters
         self.num_variables = model.num_variables
-        self.capacitance = np.float32(capacitance)
-        self.resistance = np.float32(resistance)
+        self.capacitance = np.float64(capacitance)
+        self.resistance = np.float64(resistance)
         self.do_flipping = do_flipping
         self.flip_iters = num_iterations * self.sh_it_frac
         self.chosen_flips = np.zeros(self.num_variables + int(self.bias), dtype=bool)
-        self.flip_voltages = np.zeros(self.num_variables + int(self.bias), dtype=np.float32)
+        self.flip_voltages = np.zeros(self.num_variables + int(self.bias), dtype=np.float64)
         self.flip_counts = -np.ones(self.num_variables + int(self.bias), dtype=np.int32)
 
         # operation count param
@@ -226,7 +225,7 @@ class BRIM(SolverBase):
 
             # Initialize the simulation variables
             i = 0
-            previous_voltages = np.copy(v).astype(np.float32)
+            previous_voltages = np.copy(v).astype(np.float64)
             max_change = np.inf
 
             # Initial logging
@@ -241,12 +240,12 @@ class BRIM(SolverBase):
                 if coupling_annealing:
                     Ka = self.Ka(tk, tend)
                 else:
-                    Ka = np.float32(1.0)
+                    Ka = np.float64(1.0)
 
                 # Forward Euler
                 k1 = dtBRIM * self.dvdt(tk, previous_voltages, coupling, Ka)
 
-                new_voltages = np.clip(previous_voltages + k1, np.float32(-1), np.float32(1))
+                new_voltages = np.clip(previous_voltages + k1, np.float64(-1), np.float64(1))
 
                 if self.do_flipping:
                     self.choose_spinflips(new_voltages)
